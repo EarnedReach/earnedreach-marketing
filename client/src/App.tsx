@@ -16,8 +16,8 @@ import Home from "./pages/Home";
 function Router() {
   return (
     <Switch>
-      <Route path={"/"} component={Home} />
-      <Route path={"/old"} component={Marketing} />
+      <Route path={"/"} component={Marketing} />
+      <Route path={"/new"} component={Home} />
       <Route path={"/preview"} component={Preview} />
       <Route path={"/journey"} component={Journey} />
       <Route path={"/philosophy"} component={Philosophy} />

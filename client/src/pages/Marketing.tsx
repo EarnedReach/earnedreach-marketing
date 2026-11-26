@@ -60,7 +60,7 @@ const PROJECTS: Project[] = [
 ];
 
 // ─── Pill Nav ─────────────────────────────────────────────────────────────────
-const NAV_ITEMS = ["Home", "About Us", "Services", "Projects"];
+const NAV_ITEMS = ["Home", "Projects", "Services", "About Us"];
 
 function PillNav({ active }: { active: string }) {
   const scrollTo = (id: string) => {
@@ -890,59 +890,62 @@ export default function Marketing() {
 
       </section>
 
-      {/* ── ABOUT US ─────────────────────────────────────────────────────── */}
-      <section id="about-us" style={{ ...sectionStyle(), zIndex: 1 }}>
-        <h2
-          className="reveal"
-          style={{
-            ...revealStyle,
-            fontSize: "clamp(32px, 6vw, 56px)",
-            fontWeight: 700,
-            lineHeight: 1.1,
-            letterSpacing: "-0.03em",
-            color: "#6b9fff",
-            marginBottom: "40px",
-          }}
-        >
-          Where attention meets<br />intention. Your story,<br />seen by the right eyes.
+      {/* ── CLIENT WORK (public view counts) ────────────────────────────── */}
+      <section id="work" style={{ position: "relative", zIndex: 1, padding: "100px 24px 0", maxWidth: "1000px", margin: "0 auto" }}>
+        <h2 className="reveal" style={{ ...revealStyle, fontSize: "clamp(32px, 6vw, 52px)", fontWeight: 700, letterSpacing: "-0.03em", lineHeight: 1.1, color: "#fff", marginBottom: "16px" }}>
+          Made with Quam Balogun
         </h2>
-
-        {/* Founders card */}
-        <div
-          className="reveal"
-          style={{
-            ...revealStyle,
-            background: "rgba(255,255,255,0.04)",
-            backdropFilter: "blur(20px)",
-            border: "1px solid rgba(255,255,255,0.07)",
-            borderRadius: "20px",
-            padding: "36px",
-            transitionDelay: "0.15s",
-          }}
-        >
-          <h3
-            style={{
-              fontSize: "28px",
-              fontWeight: 700,
-              letterSpacing: "-0.02em",
-              marginBottom: "16px",
-              color: "#fff",
-            }}
-          >
-            The Founder
-          </h3>
-          <p
-            style={{
-              fontSize: "16px",
-              lineHeight: 1.7,
-              color: "rgba(255,255,255,0.6)",
-              margin: 0,
-            }}
-          >
-            EarnedReach is run by David, a filmmaker. The cinematic eye came from the film-studio days. AI now handles the slow parts of the edit, so your content turns around fast. David still checks and signs off every piece, so you never approve an edit.
-          </p>
+        <p className="reveal" style={{ ...revealStyle, fontSize: "16px", lineHeight: 1.7, color: "rgba(255,255,255,0.6)", marginBottom: "40px", maxWidth: "620px" }}>
+          Three long-form videos for Quam's YouTube channel in October. We chose the topics, edited them and packaged them. Over 400,000 views between them, none of it paid for.
+        </p>
+        <div className="work-grid" style={{ display: "grid", gridTemplateColumns: "repeat(3, minmax(0, 1fr))", gap: "20px" }}>
+          {[
+            ["yW1cTG3wzCQ", "you're broke because you're too smart", "387K"],
+            ["j6bBG2VwGbk", "you're ruining your life (and you know it)", "17K"],
+            ["aXqGzPi9wNA", "you're working hard on the wrong thing", "8.8K"],
+          ].map(([id, title, views], i) => (
+            <a key={id} className="reveal" href={`https://www.youtube.com/watch?v=${id}`} target="_blank" rel="noopener noreferrer" style={{ ...revealStyle, transitionDelay: `${i * 0.1}s`, display: "block", textDecoration: "none", background: "rgba(255,255,255,0.04)", border: "1px solid rgba(255,255,255,0.07)", borderRadius: "16px", overflow: "hidden" }}>
+              <img src={`/work/${id}.jpg`} alt={title} loading="lazy" style={{ width: "100%", aspectRatio: "16 / 9", objectFit: "cover", display: "block" }} />
+              <div style={{ padding: "16px 18px 18px" }}>
+                <div style={{ fontSize: "28px", fontWeight: 700, letterSpacing: "-0.03em", color: "#fff" }}>{views} <span style={{ fontSize: "13px", fontWeight: 500, color: "rgba(255,255,255,0.5)", letterSpacing: 0 }}>views</span></div>
+                <p style={{ fontSize: "14px", lineHeight: 1.5, color: "rgba(255,255,255,0.7)", margin: "6px 0 0" }}>{title}</p>
+                <div style={{ fontSize: "11px", fontWeight: 600, letterSpacing: "0.1em", textTransform: "uppercase", color: "#9ACBF5", marginTop: "12px" }}>Topic · Edit · Packaging</div>
+              </div>
+            </a>
+          ))}
         </div>
+
+        <h3 className="reveal" style={{ ...revealStyle, fontSize: "clamp(24px, 4vw, 34px)", fontWeight: 700, letterSpacing: "-0.03em", color: "#fff", margin: "64px 0 12px" }}>
+          Same topic. Packaged differently.
+        </h3>
+        <p className="reveal" style={{ ...revealStyle, fontSize: "16px", lineHeight: 1.7, color: "rgba(255,255,255,0.6)", marginBottom: "28px", maxWidth: "620px" }}>
+          Quam made a video on self-sabotage before working with us. We chose the topic again, edited it and repackaged it: a title that speaks to the viewer, and one word on the thumbnail you can read in a feed.
+        </p>
+        <div className="work-grid" style={{ display: "grid", gridTemplateColumns: "repeat(2, minmax(0, 1fr))", gap: "20px" }}>
+          {[
+            ["cOL7PcCTLeY", "Before", "stop self sabotaging", "1.6K"],
+            ["j6bBG2VwGbk", "With EarnedReach", "you're ruining your life (and you know it)", "17K"],
+          ].map(([id, label, title, views], i) => (
+            <a key={id} className="reveal" href={`https://www.youtube.com/watch?v=${id}`} target="_blank" rel="noopener noreferrer" style={{ ...revealStyle, transitionDelay: `${i * 0.1}s`, display: "block", textDecoration: "none", background: "rgba(255,255,255,0.04)", border: `1px solid ${i ? "rgba(107,159,255,0.35)" : "rgba(255,255,255,0.07)"}`, borderRadius: "16px", overflow: "hidden" }}>
+              <img src={`/work/${id}.jpg`} alt={title} loading="lazy" style={{ width: "100%", aspectRatio: "16 / 9", objectFit: "cover", display: "block" }} />
+              <div style={{ padding: "16px 18px 18px" }}>
+                <div style={{ fontSize: "11px", fontWeight: 600, letterSpacing: "0.1em", textTransform: "uppercase", color: i ? "#9ACBF5" : "rgba(255,255,255,0.45)", marginBottom: "8px" }}>{label}</div>
+                <div style={{ fontSize: "28px", fontWeight: 700, letterSpacing: "-0.03em", color: "#fff" }}>{views} <span style={{ fontSize: "13px", fontWeight: 500, color: "rgba(255,255,255,0.5)", letterSpacing: 0 }}>views</span></div>
+                <p style={{ fontSize: "14px", lineHeight: 1.5, color: "rgba(255,255,255,0.7)", margin: "6px 0 0" }}>{title}</p>
+              </div>
+            </a>
+          ))}
+        </div>
+        <p className="reveal" style={{ ...revealStyle, fontSize: "16px", lineHeight: 1.7, color: "rgba(255,255,255,0.75)", marginTop: "28px", maxWidth: "620px" }}>
+          Across the channel, his typical long-form video went from about 1,600 views before working with us to 17,000 with us.
+        </p>
+        <p className="reveal" style={{ ...revealStyle, fontSize: "13px", color: "rgba(255,255,255,0.4)", marginTop: "12px" }}>
+          Public YouTube view counts on 29 October 2026: his five long-form videos from May to September against our three from October. A small sample, and his older videos have had longer to collect views.
+        </p>
       </section>
+
+            {/* ── PROJECTS ─────────────────────────────────────────────────────── */}
+      <ProjectsSection />
 
       {/* ── SERVICES ────────────────────────────────────────────────── */}
       <section
@@ -1101,78 +1104,6 @@ export default function Marketing() {
         </p>
       </section>
 
-            {/* ── PROJECTS ─────────────────────────────────────────────────────── */}
-      <ProjectsSection />
-
-      {/* ── CLIENT WORK (public view counts) ────────────────────────────── */}
-      <section id="work" style={{ position: "relative", zIndex: 1, padding: "100px 24px 0", maxWidth: "1000px", margin: "0 auto" }}>
-        <h2 className="reveal" style={{ ...revealStyle, fontSize: "clamp(32px, 6vw, 52px)", fontWeight: 700, letterSpacing: "-0.03em", lineHeight: 1.1, color: "#fff", marginBottom: "16px" }}>
-          Made with Quam Balogun
-        </h2>
-        <p className="reveal" style={{ ...revealStyle, fontSize: "16px", lineHeight: 1.7, color: "rgba(255,255,255,0.6)", marginBottom: "40px", maxWidth: "620px" }}>
-          Three long-form videos for Quam's YouTube channel in October. We chose the topics, edited them and packaged them. Over 400,000 views between them, none of it paid for.
-        </p>
-        <div className="work-grid" style={{ display: "grid", gridTemplateColumns: "repeat(3, minmax(0, 1fr))", gap: "20px" }}>
-          {[
-            ["yW1cTG3wzCQ", "you're broke because you're too smart", "387K"],
-            ["j6bBG2VwGbk", "you're ruining your life (and you know it)", "17K"],
-            ["aXqGzPi9wNA", "you're working hard on the wrong thing", "8.8K"],
-          ].map(([id, title, views], i) => (
-            <a key={id} className="reveal" href={`https://www.youtube.com/watch?v=${id}`} target="_blank" rel="noopener noreferrer" style={{ ...revealStyle, transitionDelay: `${i * 0.1}s`, display: "block", textDecoration: "none", background: "rgba(255,255,255,0.04)", border: "1px solid rgba(255,255,255,0.07)", borderRadius: "16px", overflow: "hidden" }}>
-              <img src={`/work/${id}.jpg`} alt={title} loading="lazy" style={{ width: "100%", aspectRatio: "16 / 9", objectFit: "cover", display: "block" }} />
-              <div style={{ padding: "16px 18px 18px" }}>
-                <div style={{ fontSize: "28px", fontWeight: 700, letterSpacing: "-0.03em", color: "#fff" }}>{views} <span style={{ fontSize: "13px", fontWeight: 500, color: "rgba(255,255,255,0.5)", letterSpacing: 0 }}>views</span></div>
-                <p style={{ fontSize: "14px", lineHeight: 1.5, color: "rgba(255,255,255,0.7)", margin: "6px 0 0" }}>{title}</p>
-                <div style={{ fontSize: "11px", fontWeight: 600, letterSpacing: "0.1em", textTransform: "uppercase", color: "#9ACBF5", marginTop: "12px" }}>Topic · Edit · Packaging</div>
-              </div>
-            </a>
-          ))}
-        </div>
-
-        <h3 className="reveal" style={{ ...revealStyle, fontSize: "clamp(24px, 4vw, 34px)", fontWeight: 700, letterSpacing: "-0.03em", color: "#fff", margin: "64px 0 12px" }}>
-          Same topic. Packaged differently.
-        </h3>
-        <p className="reveal" style={{ ...revealStyle, fontSize: "16px", lineHeight: 1.7, color: "rgba(255,255,255,0.6)", marginBottom: "28px", maxWidth: "620px" }}>
-          Quam made a video on self-sabotage before working with us. We chose the topic again, edited it and repackaged it: a title that speaks to the viewer, and one word on the thumbnail you can read in a feed.
-        </p>
-        <div className="work-grid" style={{ display: "grid", gridTemplateColumns: "repeat(2, minmax(0, 1fr))", gap: "20px" }}>
-          {[
-            ["cOL7PcCTLeY", "Before", "stop self sabotaging", "1.6K"],
-            ["j6bBG2VwGbk", "With EarnedReach", "you're ruining your life (and you know it)", "17K"],
-          ].map(([id, label, title, views], i) => (
-            <a key={id} className="reveal" href={`https://www.youtube.com/watch?v=${id}`} target="_blank" rel="noopener noreferrer" style={{ ...revealStyle, transitionDelay: `${i * 0.1}s`, display: "block", textDecoration: "none", background: "rgba(255,255,255,0.04)", border: `1px solid ${i ? "rgba(107,159,255,0.35)" : "rgba(255,255,255,0.07)"}`, borderRadius: "16px", overflow: "hidden" }}>
-              <img src={`/work/${id}.jpg`} alt={title} loading="lazy" style={{ width: "100%", aspectRatio: "16 / 9", objectFit: "cover", display: "block" }} />
-              <div style={{ padding: "16px 18px 18px" }}>
-                <div style={{ fontSize: "11px", fontWeight: 600, letterSpacing: "0.1em", textTransform: "uppercase", color: i ? "#9ACBF5" : "rgba(255,255,255,0.45)", marginBottom: "8px" }}>{label}</div>
-                <div style={{ fontSize: "28px", fontWeight: 700, letterSpacing: "-0.03em", color: "#fff" }}>{views} <span style={{ fontSize: "13px", fontWeight: 500, color: "rgba(255,255,255,0.5)", letterSpacing: 0 }}>views</span></div>
-                <p style={{ fontSize: "14px", lineHeight: 1.5, color: "rgba(255,255,255,0.7)", margin: "6px 0 0" }}>{title}</p>
-              </div>
-            </a>
-          ))}
-        </div>
-        <p className="reveal" style={{ ...revealStyle, fontSize: "16px", lineHeight: 1.7, color: "rgba(255,255,255,0.75)", marginTop: "28px", maxWidth: "620px" }}>
-          Across the channel, his typical long-form video went from about 1,600 views before working with us to 17,000 with us.
-        </p>
-        <p className="reveal" style={{ ...revealStyle, fontSize: "13px", color: "rgba(255,255,255,0.4)", marginTop: "12px" }}>
-          Public YouTube view counts on 29 October 2026: his five long-form videos from May to September against our three from October. A small sample, and his older videos have had longer to collect views.
-        </p>
-      </section>
-
-      {/* ── FREE AUDIT ─────────────────────────────────── */}
-      <section id="audit" style={{ position: "relative", zIndex: 1, padding: "100px 24px", maxWidth: "720px", margin: "0 auto" }}>
-        <div className="reveal" style={{ ...revealStyle, textAlign: "center", border: "1px solid rgba(107,159,255,0.25)", background: "rgba(107,159,255,0.06)", borderRadius: "20px", padding: "40px 28px" }}>
-          <h3 style={{ fontSize: "clamp(24px, 4vw, 34px)", fontWeight: 700, letterSpacing: "-0.03em", color: "#fff", marginBottom: "14px" }}>
-            Get a free audit
-          </h3>
-          <p style={{ fontSize: "16px", lineHeight: 1.7, color: "rgba(255,255,255,0.6)", maxWidth: "520px", margin: "0 auto 28px" }}>
-            Send us your channel and we'll show you what's working and what to change. No call needed.
-          </p>
-          <a href="mailto:hello@earnedreach.org?subject=Free%20audit&body=My%20channel%3A%20" style={{ display: "inline-flex", padding: "14px 30px", borderRadius: "999px", background: "linear-gradient(135deg, #3b6fff 0%, #2250e0 100%)", color: "#fff", fontSize: "15px", fontWeight: 600, textDecoration: "none" }}>
-            Request my audit ↗
-          </a>
-        </div>
-      </section>
-
       {/* ── HOW IT WORKS ──────────────────────────────────────────────── */}
       <section
         style={{
@@ -1313,6 +1244,65 @@ export default function Marketing() {
         ))}
       </section>
 
+      {/* ── ABOUT US ─────────────────────────────────────────────────────── */}
+      <section id="about-us" style={{ ...sectionStyle(), zIndex: 1 }}>
+        <h2
+          className="reveal"
+          style={{
+            ...revealStyle,
+            fontSize: "clamp(32px, 6vw, 56px)",
+            fontWeight: 700,
+            lineHeight: 1.1,
+            letterSpacing: "-0.03em",
+            color: "#6b9fff",
+            marginBottom: "40px",
+          }}
+        >
+          Where attention meets<br />intention. Your story,<br />seen by the right eyes.
+        </h2>
+
+        {/* Founders card */}
+        <div
+          className="reveal"
+          style={{
+            ...revealStyle,
+            background: "rgba(255,255,255,0.04)",
+            backdropFilter: "blur(20px)",
+            border: "1px solid rgba(255,255,255,0.07)",
+            borderRadius: "20px",
+            padding: "36px",
+            transitionDelay: "0.15s",
+          }}
+        >
+          <div style={{ position: "relative", margin: "-36px -36px 28px", borderRadius: "20px 20px 0 0", overflow: "hidden" }}>
+            <img src="/david.jpg" alt="David, founder of EarnedReach" loading="lazy" style={{ display: "block", width: "100%", aspectRatio: "4 / 3", objectFit: "cover", objectPosition: "50% 30%" }} />
+            {/* blend the photo into the card + brand-blue light like the hero glow */}
+            <div style={{ position: "absolute", inset: 0, background: "linear-gradient(180deg, rgba(7,9,26,0) 55%, rgba(7,9,26,0.85) 100%), radial-gradient(ellipse at 85% 10%, rgba(59,100,255,0.28), transparent 55%)" }} />
+          </div>
+          <h3
+            style={{
+              fontSize: "28px",
+              fontWeight: 700,
+              letterSpacing: "-0.02em",
+              marginBottom: "16px",
+              color: "#fff",
+            }}
+          >
+            The Founder
+          </h3>
+          <p
+            style={{
+              fontSize: "16px",
+              lineHeight: 1.7,
+              color: "rgba(255,255,255,0.6)",
+              margin: 0,
+            }}
+          >
+            EarnedReach is run by David, a filmmaker. The cinematic eye came from the film-studio days. AI now handles the slow parts of the edit, so your content turns around fast. David still checks and signs off every piece, so you never approve an edit.
+          </p>
+        </div>
+      </section>
+
       {/* ── WHO IT'S FOR / FOUNDING CLIENTS / FAQ ───────────────────────── */}
       <section id="who-its-for" style={{ position: "relative", zIndex: 1, padding: "100px 24px", maxWidth: "720px", margin: "0 auto" }}>
         <h2 className="reveal" style={{ ...revealStyle, fontSize: "clamp(32px, 6vw, 52px)", fontWeight: 700, letterSpacing: "-0.03em", lineHeight: 1.1, color: "#fff", marginBottom: "40px" }}>
@@ -1359,6 +1349,21 @@ export default function Marketing() {
             <p style={{ fontSize: "15px", lineHeight: 1.7, color: "rgba(255,255,255,0.6)", margin: "12px 0 0" }}>{a}</p>
           </details>
         ))}
+      </section>
+
+      {/* ── FREE AUDIT ─────────────────────────────────── */}
+      <section id="audit" style={{ position: "relative", zIndex: 1, padding: "100px 24px", maxWidth: "720px", margin: "0 auto" }}>
+        <div className="reveal" style={{ ...revealStyle, textAlign: "center", border: "1px solid rgba(107,159,255,0.25)", background: "rgba(107,159,255,0.06)", borderRadius: "20px", padding: "40px 28px" }}>
+          <h3 style={{ fontSize: "clamp(24px, 4vw, 34px)", fontWeight: 700, letterSpacing: "-0.03em", color: "#fff", marginBottom: "14px" }}>
+            Get a free audit
+          </h3>
+          <p style={{ fontSize: "16px", lineHeight: 1.7, color: "rgba(255,255,255,0.6)", maxWidth: "520px", margin: "0 auto 28px" }}>
+            Send us your channel and we'll show you what's working and what to change. No call needed.
+          </p>
+          <a href="mailto:hello@earnedreach.org?subject=Free%20audit&body=My%20channel%3A%20" style={{ display: "inline-flex", padding: "14px 30px", borderRadius: "999px", background: "linear-gradient(135deg, #3b6fff 0%, #2250e0 100%)", color: "#fff", fontSize: "15px", fontWeight: 600, textDecoration: "none" }}>
+            Request my audit ↗
+          </a>
+        </div>
       </section>
 
       {/* ── CTA ──────────────────────────────────────────────────────────── */}
