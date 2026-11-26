@@ -129,7 +129,8 @@ function Nav() {
 }
 
 function WatchPage() {
-  const [main, ...rest] = MADE;
+  // lead with the 17K video: the 387K one's thumbnail carries a slur
+  const [main, ...rest] = [MADE[1], MADE[0], MADE[2]];
   return (
     <Window title="Quam Balogun · YouTube">
       <div className="grid gap-4 p-3 sm:p-4 md:grid-cols-[1fr_270px]">

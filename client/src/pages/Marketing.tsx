@@ -900,9 +900,9 @@ export default function Marketing() {
         </p>
         <div className="work-grid" style={{ display: "grid", gridTemplateColumns: "repeat(3, minmax(0, 1fr))", gap: "20px" }}>
           {[
-            ["yW1cTG3wzCQ", "you're broke because you're too smart", "387K"],
             ["j6bBG2VwGbk", "you're ruining your life (and you know it)", "17K"],
             ["aXqGzPi9wNA", "you're working hard on the wrong thing", "8.8K"],
+            ["yW1cTG3wzCQ", "you're broke because you're too smart", "387K"],
           ].map(([id, title, views], i) => (
             <a key={id} className="reveal" href={`https://www.youtube.com/watch?v=${id}`} target="_blank" rel="noopener noreferrer" style={{ ...revealStyle, transitionDelay: `${i * 0.1}s`, display: "block", textDecoration: "none", background: "rgba(255,255,255,0.04)", border: "1px solid rgba(255,255,255,0.07)", borderRadius: "16px", overflow: "hidden" }}>
               <img src={`/work/${id}.jpg`} alt={title} loading="lazy" style={{ width: "100%", aspectRatio: "16 / 9", objectFit: "cover", display: "block" }} />
